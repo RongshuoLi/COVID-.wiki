@@ -1,4 +1,4 @@
-"<html>
+<html>
     
     <head>
         <title>Covid-19</title>
@@ -13,9 +13,7 @@
         
         <script src="data.js"></script>
         
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"
-        integrity="sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL   9wQ=="
-        crossorigin=""/>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"  integrity="sha512xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ=="crossorigin=""/>
         <script src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"
         integrity="sha512-gZwIG9x3wUXg2hdXF6+rVkLF/0Vi9U8D2Ntg4Ga5I5BZpVkVxlJWbSQtXPSiUTtC0TjtGOmxa1AJPuV0CPthew=="
         crossorigin=""></script>
@@ -103,9 +101,13 @@
         makechart();
         
         function makelist() {
+            
+            //data = [{pname:"NYC",cname:"USA",conf:218000},{pname:"Moscow",cname:"Russia",conf:212000},{pname:"Sao Paulo",cname:"Brazil",conf:100000}];
+            
             mylist = document.getElementById("mylist");
             
             myhtml = "<ul class='collection'><h3>Top 5</h3>";
+            // 3 parts of c for loop - 1) counter 2) loop cond. 3) increment or decrement
             for (i=0; i<5;i++) {
                 myhtml = myhtml + "<li class='collection-item avatar'>";
                 myhtml = myhtml + "<i class='material-icons circle'>adb</i>"
@@ -125,13 +127,17 @@
         
         function makemap() {
             
+            // step 3 - initialize the map
             var map = L.map('map').setView([30,0], 1.5);
+
+            // step 4 load a tile layer
             L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png',
             {
               maxZoom: 17,
               minZoom: 1
             }).addTo(map);
         
+            // step 5 
             for (i=0;i<data.length;i++) {
                 L.circle([data[i]['lat'], data[i]['lon']], {
                 color: 'red',
@@ -156,4 +162,4 @@
 
     
     
-</html>"
+</html>
